@@ -1,0 +1,40 @@
+WATER JUG PROBLEM - CODE EXPLANATION
+
+----------------------
+CODE SUMMARY:
+----------------------
+
+1. Importing defaultdict:
+   - defaultdict(lambda: False) creates a dictionary where missing keys return False.
+   - Used to track visited states.
+
+2. Variables:
+   - jug1 = 4, jug2 = 3 → Jug capacities.
+   - aim = 2 → Goal: measure 2 liters.
+   - visited → Keeps track of already visited (amt1, amt2) pairs.
+
+3. Function waterJugSolver(amt1, amt2):
+
+   - Base case (Goal Test):
+     - If jug1 or jug2 has exactly 2 liters and the other is 0 → Print and return True.
+
+   - If current state not visited:
+     - Print current state.
+     - Mark (amt1, amt2) as visited.
+     - Try all possible moves:
+       1. Empty jug1
+       2. Empty jug2
+       3. Fill jug1 fully
+       4. Fill jug2 fully
+       5. Pour water from jug2 into jug1
+       6. Pour water from jug1 into jug2
+     - If any move reaches goal, return True.
+
+   - Else:
+     - If already visited, return False.
+
+4. Start the program:
+   - waterJugSolver(0, 0) → Start from both jugs empty.
+
+
+

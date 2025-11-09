@@ -1,0 +1,100 @@
+====================================
+Graph Diagram:
+====================================
+
+      5
+     / \
+    3   7
+   / \    \
+  2   4    8
+       \
+        9
+
+(Assume some edge costs and heuristics if necessary.)
+
+====================================
+Edge Costs:
+====================================
+
+| From | To | Cost |
+|------|----|------|
+| 5    | 3  | 1    |
+| 5    | 7  | 2    |
+| 3    | 2  | 2    |
+| 3    | 4  | 3    |
+| 7    | 8  | 2    |
+| 4    | 9  | 1    |
+
+====================================
+Heuristic Values (h):
+====================================
+
+| Node | Heuristic h(n) |
+|------|----------------|
+| 5    | 7              |
+| 3    | 4              |
+| 7    | 3              |
+| 2    | 6              |
+| 4    | 2              |
+| 8    | 2              |
+| 9    | 0              |
+
+
+1. Initialization:
+   - open_list: A set containing nodes that have been discovered but not fully explored.
+   - closed_list: A set of nodes that have been fully explored.
+   - g: A dictionary storing the cost to reach each node from the start.
+   - parents: A dictionary that keeps track of the best parent for each node to reconstruct the path.
+
+2. A* Function (a_star_algorithm()):
+   - Input: start_node, stop_node
+   - Process:
+     - Begin by adding the start_node to the open_list.
+     - While there are nodes to explore:
+       - Select the node n from the open_list that minimizes f(n) = g(n) + h(n).
+       - If n is the goal node:
+         - Reconstruct the path from the goal back to the start using the parents dictionary.
+         - Return or print the path.
+       - Otherwise, for each neighbor of n:
+         - If neighbor is not in open_list or closed_list, add it to open_list, set n as its parent, and update g.
+         - If the new path to neighbor is better (lower cost), update its g value and its parent.
+         - If neighbor was in closed_list, move it back to open_list.
+       - Move n from open_list to closed_list.
+     - If open_list becomes empty before reaching the goal, report failure.
+   - Output: The sequence of nodes forming the optimal path.
+
+3. Final Output:
+   - A* finds the most cost-effective path from the start node '5' to the goal node based on actual cost (g) and estimated cost to goal (h).
+   - The path is reconstructed and printed if found.
+
+Informed Search Strategies (Explanation):
+- Informed strategies use problem-specific knowledge (heuristics) to find solutions more efficiently.
+- Examples:
+  - A* Search
+  - Greedy Best-First Search
+
+A* Search in Short:
+- A* uses both actual cost (g) and estimated cost (h) to make decisions.
+- It chooses the path that appears cheapest overall.
+- It is complete, optimal (if heuristic is admissible), and usually efficient.
+
+Algorithm for A* Search:
+1. Initialize open_list with the start node and closed_list as empty.
+2. If the node with the lowest f(n) = g(n) + h(n) in open_list is the goal, stop and reconstruct the path.
+3. Else, for each neighbor:
+   - If neighbor is not visited, or a cheaper path is found, update it.
+4. Move the node from open_list to closed_list.
+5. Repeat the process until the goal is found or open_list is empty.
+6. If no path is found, report "Path does not exist".
+
+Performance Comparison for A*:
+- Completeness: Yes (if graph is finite and heuristic is admissible).
+- Optimality: Yes (if heuristic is admissible and consistent).
+- Time complexity: Exponential, but much better than uninformed search.
+- Space complexity: Can be high (stores all generated nodes).
+
+Code Explanation (A* Implementation in Python):
+- The code represents the graph as an adjacency list using a dictionary.
+- The get_neighbors function returns all adjacent nodes and their costs.
+- A heuristic function h is defined with some value for each node.
+- The a_star_algorithm function implements the A* logic described above.

@@ -1,0 +1,158 @@
+Experiment 8 – K-Means Clustering for Customer Segmentation  
+-----------------------------------------------------------
+
+**AIM:**  
+To perform K-Means clustering for customer segmentation using Python and understand how the algorithm groups customers with similar characteristics.
+
+---
+
+### **THEORY**
+
+#### **What is K-Means Clustering?**
+K-Means is an **unsupervised machine learning algorithm** used to group unlabeled data into distinct clusters based on similarity.  
+The goal is to divide the data into *k clusters* such that data points within the same cluster are similar to each other, and data points from different clusters are as dissimilar as possible.
+
+Each customer (or data point) is assigned to one of the *k* clusters based on features like age, income, and spending behavior.
+
+---
+
+### **WORKING OF K-MEANS**
+
+1. **Initialization:**  
+   The algorithm starts by randomly selecting *k* initial centroids (points representing the center of each cluster).
+
+2. **Assignment Step:**  
+   Each data point is assigned to the nearest centroid using a distance metric (usually Euclidean distance).
+
+3. **Update Step:**  
+   After assigning points, the centroids are recalculated as the mean position of all data points in each cluster.
+
+4. **Iteration:**  
+   The assignment and update steps are repeated until the centroids stabilize (do not move significantly) or a maximum number of iterations is reached.
+
+**Final Output:**  
+Clusters are formed such that points within each cluster are similar in characteristics.
+
+---
+
+### **CHOOSING THE OPTIMAL NUMBER OF CLUSTERS (k)**
+
+Selecting the right number of clusters is crucial.  
+A common method is the **Elbow Method**:
+- Run K-Means for different values of *k* (e.g., 1 to 10).  
+- Compute the **inertia** (sum of squared distances of samples to their nearest cluster center).  
+- Plot *k* vs *inertia*.
+- The “elbow point” — where the curve bends — indicates the optimal number of clusters, as increasing *k* beyond this gives minimal improvement.
+
+---
+
+### **APPLICATION IN CUSTOMER SEGMENTATION**
+
+In marketing, customer segmentation helps businesses divide their customer base into meaningful groups for better targeting.
+
+Example features used:
+- **Age**
+- **Annual Income**
+- **Spending Score**
+
+**Benefits:**
+- Identify high-spending vs. low-spending groups.
+- Tailor marketing campaigns to specific customer types.
+- Improve product recommendations and retention strategies.
+
+---
+
+### **CODE EXPLANATION (CONCEPTUAL)**
+
+1. **Dataset Loading:**  
+   A CSV file containing mall customer data is loaded using pandas. The dataset includes attributes like Age, Annual Income, and Spending Score.
+
+2. **Feature Selection:**  
+   Only the relevant numerical features are selected for clustering — in this case: Age, Income, and Spending Score.
+
+3. **Feature Scaling:**  
+   Standardization is applied using `StandardScaler` to ensure all features contribute equally.  
+   (K-Means is distance-based, so unscaled data can bias results.)
+
+4. **Finding Optimal k (Elbow Method):**  
+   The algorithm runs for *k = 1 to 10*.  
+   For each *k*, the model computes the **inertia** value.  
+   A plot of inertia vs *k* helps identify the “elbow point,” which indicates a suitable *k*.
+
+5. **Training the Final Model:**  
+   After determining the best *k* (e.g., 5), the K-Means model is trained on the scaled data.
+
+6. **Assigning Cluster Labels:**  
+   Each customer is assigned to a cluster (e.g., Cluster 0–4). This helps label customers according to their segment type.
+
+7. **Cluster Summary:**  
+   The average values of features (like Age, Income, Spending Score) are computed for each cluster to interpret customer groups — e.g.:
+   - Cluster 0: Young, High Income, High Spending (Luxury Shoppers)
+   - Cluster 1: Older, Moderate Income, Low Spending (Cautious Buyers)
+   - etc.
+
+---
+
+### **CONCLUSION**
+
+- K-Means is a simple yet powerful clustering method.
+- It helps businesses **understand customer behavior** and **design targeted marketing strategies**.
+- The Elbow Method aids in determining the optimal number of clusters.
+- Feature scaling is essential for fair distance-based grouping.
+- Clustering results can provide actionable business insights and improve customer satisfaction.
+
+---
+
+### **VIVA QUESTIONS AND ANSWERS**
+
+**1. Why is K-Means considered an unsupervised algorithm?**  
+Because it works on unlabeled data — it finds patterns and groups (clusters) without any predefined output or target variable.
+
+**2. Describe the main steps of the K-Means algorithm.**  
+Initialization → Assignment → Update → Repeat until convergence.
+
+**3. How can you determine the optimal number of clusters (k)?**  
+Using the **Elbow Method**, where inertia is plotted against k, and the point where inertia stops decreasing sharply is chosen as optimal k.
+
+**4. Why is feature scaling important in K-Means?**  
+Because K-Means uses distance (Euclidean distance). Features with larger ranges can dominate distance calculations if not scaled.
+
+**5. What are real-life applications of customer segmentation using K-Means?**  
+- Retail and marketing for targeted campaigns.  
+- Banking to group customers by transaction patterns.  
+- E-commerce recommendation systems.  
+- Telecom churn prediction.  
+- Healthcare patient grouping.
+
+**6. What is inertia in K-Means?**  
+Inertia measures how tightly the data points are grouped within a cluster. It is the sum of squared distances from each point to its cluster’s centroid.
+
+**7. What happens if k is too small or too large?**  
+- Too small → clusters are too broad, losing detail.  
+- Too large → overfitting, clusters overlap or have very few points.
+
+**8. What is a centroid?**  
+A centroid is the mean position of all the points in a cluster — it represents the cluster’s center.
+
+**9. What are the limitations of K-Means?**  
+- Must predefine *k*.  
+- Sensitive to initial centroid selection.  
+- Assumes clusters are spherical and of similar size.  
+- Struggles with outliers.
+
+**10. What are the alternatives to K-Means?**  
+- Hierarchical Clustering  
+- DBSCAN (Density-Based Spatial Clustering)  
+- Gaussian Mixture Models (GMM)
+
+**11. When should you re-run K-Means with different parameters?**  
+When the results are unstable, inertia remains high, or the Elbow Method is unclear.
+
+**12. How can visualization help after clustering?**  
+By plotting clusters in 2D or 3D, businesses can visually interpret patterns and understand group separations (e.g., high spenders vs. low spenders).
+
+---
+
+**FINAL TAKEAWAY:**  
+K-Means clustering is an essential unsupervised technique for uncovering hidden patterns in data.  
+When combined with proper preprocessing, scaling, and interpretation, it can significantly enhance decision-making and strategic planning in business analytics.

@@ -1,0 +1,261 @@
+**EXPERIMENT 7: K-Nearest Neighbors (KNN)**
+
+---
+
+### **AIM:**
+
+To understand and implement the K-Nearest Neighbors (KNN) algorithm for classification using Python, and evaluate its performance on a sample dataset.
+
+---
+
+### **OBJECTIVES:**
+
+1. To understand the working principles of the KNN algorithm.
+2. To implement KNN for classification tasks using Python.
+3. To analyze how distance metrics affect classification results.
+4. To interpret KNN predictions and discuss its advantages and limitations.
+
+---
+
+### **COURSE OUTCOMES:**
+
+* CO7: Apply instance-based learning algorithms and evaluate their performance for classification problems.
+
+---
+
+### **HARDWARE / SOFTWARE REQUIRED:**
+
+* **Software:** Python, NumPy, scikit-learn (optional).
+* **Hardware:** Computer with minimum 4GB RAM and sufficient storage.
+
+---
+
+## **THEORY**
+
+### **1. Introduction to K-Nearest Neighbors (KNN)**
+
+The **K-Nearest Neighbors (KNN)** algorithm is a **supervised machine learning algorithm** used for both **classification** and **regression** tasks. It is an example of a **lazy learning** algorithm because it doesn’t build an explicit model during training — instead, it stores the training data and makes predictions only when new data points are provided.
+
+KNN is based on the idea that **similar data points exist close to each other** in feature space.
+
+---
+
+### **2. Working Principle of KNN**
+
+1. Choose a value for **K** (number of neighbors).
+2. Calculate the **distance** between the new (test) data point and all training data points (commonly using **Euclidean distance**).
+3. Select the **K nearest neighbors** based on the smallest distances.
+4. For **classification**, the class that appears most frequently among these K neighbors is chosen as the prediction.
+5. For **regression**, the average (or weighted average) of the K neighbors’ values is used.
+
+---
+
+### **3. Key Concepts**
+
+#### **a. Distance Metric**
+
+The most common distance metric used in KNN is the **Euclidean distance**, calculated as:
+
+[
+d(p, q) = \sqrt{\sum_{i=1}^{n} (p_i - q_i)^2}
+]
+
+Other distance measures:
+
+* **Manhattan Distance** – sum of absolute differences.
+* **Minkowski Distance** – general form combining Euclidean and Manhattan.
+* **Cosine Similarity** – measures the angle between two vectors.
+
+#### **b. Choice of K**
+
+* A **small K** (like 1 or 3) makes the model sensitive to noise and may lead to **overfitting**.
+* A **large K** may cause **underfitting** as it smoothens the boundaries between classes.
+* Typically, K is chosen using **cross-validation** or trial and error.
+
+#### **c. Lazy Learning**
+
+KNN doesn’t learn a model from the training data beforehand. Instead, all computation happens at prediction time, making it a **lazy learner**.
+
+#### **d. Weighted Voting**
+
+In some versions, closer neighbors are given **higher weights** while predicting the output. This helps when nearby points are more influential than distant ones.
+
+---
+
+### **4. Advantages of KNN**
+
+* Simple to understand and implement.
+* Works well with small datasets.
+* No training phase required.
+* Can handle multi-class classification problems.
+* Naturally adapts to non-linear decision boundaries.
+
+---
+
+### **5. Disadvantages of KNN**
+
+* **Computationally expensive** for large datasets (must compute distance from every point).
+* **Storage intensive**, since all data must be stored.
+* Sensitive to **irrelevant or scaled features** (requires normalization).
+* Performance degrades with **high-dimensional data** (curse of dimensionality).
+* Choosing an optimal value of **K** is non-trivial.
+
+---
+
+### **6. Applications of KNN**
+
+* Handwritten digit recognition (like MNIST dataset)
+* Recommender systems
+* Image classification
+* Credit risk analysis
+* Medical diagnosis (e.g., disease classification)
+
+---
+
+## **ALGORITHM / PROCEDURE**
+
+1. Load or create a sample dataset.
+2. Choose the number of neighbors, **K**.
+3. For each test sample:
+
+   * Compute the **Euclidean distance** between the test sample and all training samples.
+   * Select the **K nearest** training samples.
+   * Determine the **majority class** among them.
+   * Assign that class label to the test sample.
+4. Display the predicted label.
+
+---
+
+## **CODE EXPLANATION**
+
+**Step 1:** *Euclidean Distance Calculation*
+A function computes the distance between two points using the Euclidean formula. This determines how close the test point is to each training data point.
+
+**Step 2:** *KNN Prediction Function*
+For each test data point:
+
+* The distance to all training samples is calculated.
+* Distances are sorted in ascending order.
+* The top K samples are selected (nearest neighbors).
+* The most frequent class label among them becomes the prediction.
+
+**Step 3:** *Training and Test Data*
+A small sample dataset with labeled points (e.g., category ‘A’ or ‘B’) is created. This represents the training set, and one unlabeled point is used as the test sample.
+
+**Step 4:** *Prediction*
+The function is called with the dataset, labels, test point, and value of K. It prints the most likely label based on the nearest neighbors.
+
+**Step 5:** *Output Interpretation*
+The predicted class for the test point indicates which group it belongs to, based on feature similarity.
+
+---
+
+## **ANALYSIS**
+
+* The algorithm successfully classifies the test point by analyzing its neighbors’ labels.
+* The prediction depends on the **choice of K** and the **distribution** of training samples.
+* For small datasets, KNN performs well and is interpretable.
+* However, in large-scale or high-dimensional data, its computational cost and memory usage become significant.
+
+---
+
+## **CONCLUSION**
+
+* The K-Nearest Neighbors algorithm is simple, effective, and intuitive.
+* It classifies data based on similarity, using distance metrics.
+* The performance of KNN depends on choosing a suitable **K** and proper feature scaling.
+* KNN is useful for pattern recognition, classification, and recommendation tasks.
+* The experiment successfully demonstrated KNN’s working and its decision-making process.
+
+---
+
+## **VIVA QUESTIONS AND ANSWERS**
+
+### **1. What is KNN?**
+
+K-Nearest Neighbors is a supervised machine learning algorithm that classifies data points based on the majority class of their nearest neighbors in the feature space.
+
+### **2. What type of learning does KNN represent?**
+
+It is an **instance-based** or **lazy learning** algorithm because it doesn’t build an explicit model during training.
+
+### **3. How does KNN make predictions?**
+
+KNN calculates the distance between the test point and all training points, finds the K closest ones, and assigns the most frequent class among them to the test point.
+
+### **4. What is the role of the K value in KNN?**
+
+K determines how many neighbors are considered during classification. A small K can cause overfitting; a large K can cause underfitting.
+
+### **5. What is the most common distance metric used in KNN?**
+
+**Euclidean distance**, though other metrics like Manhattan or Minkowski distances can also be used.
+
+### **6. Why is KNN called a non-parametric algorithm?**
+
+Because it doesn’t assume any specific form for the data distribution or decision boundary.
+
+### **7. What happens if K = 1?**
+
+The test point is classified based on its single nearest neighbor, which can lead to overfitting.
+
+### **8. How do we choose the best K value?**
+
+Usually by **cross-validation** or by testing different K values and selecting the one that gives the best performance.
+
+### **9. What is the curse of dimensionality?**
+
+As the number of features increases, the distance between points becomes less meaningful, making KNN less effective.
+
+### **10. Why is feature scaling important in KNN?**
+
+Because distance metrics like Euclidean distance are sensitive to the magnitude of features — unscaled data can bias results.
+
+### **11. What are the computational drawbacks of KNN?**
+
+High prediction time since distance must be computed for all training samples; unsuitable for large datasets.
+
+### **12. Can KNN handle missing data?**
+
+Not directly. Missing values should be handled (e.g., imputed) before applying KNN.
+
+### **13. What is weighted KNN?**
+
+A variation where closer neighbors have higher influence (weights) on the prediction than farther ones.
+
+### **14. What is the difference between KNN for classification and regression?**
+
+In **classification**, the output is a class label (majority vote).
+In **regression**, the output is a continuous value (average of neighbors).
+
+### **15. What is the main advantage of KNN?**
+
+It is simple, intuitive, and effective for small datasets without any training phase.
+
+### **16. What is the main disadvantage of KNN?**
+
+Computationally expensive for large datasets and sensitive to feature scaling and noise.
+
+### **17. What is the time complexity of KNN?**
+
+For each prediction, time complexity is **O(N × D)** where N = number of training samples and D = number of features.
+
+### **18. Is KNN deterministic or probabilistic?**
+
+It’s deterministic — given the same dataset and K, it will always produce the same result.
+
+### **19. How does KNN differ from Decision Trees or Random Forests?**
+
+KNN is **instance-based**, using distance metrics at prediction time, while Decision Trees and Random Forests are **model-based** and learn explicit decision boundaries during training.
+
+### **20. Give some real-world uses of KNN.**
+
+* Image classification (e.g., recognizing handwritten digits)
+* Pattern recognition
+* Recommender systems
+* Medical diagnosis
+* Fraud detection
+
+---
+
+**End of Experiment 7 – K-Nearest Neighbors (KNN)**

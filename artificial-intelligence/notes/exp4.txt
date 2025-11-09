@@ -1,0 +1,64 @@
+====================================
+Graph Diagram:
+====================================
+
+      5
+     / \
+    3   7
+   / \    \
+  2   4    8
+       \
+        9
+
+
+1. **Initialization**:
+   - `visited`: A set that tracks visited nodes. It ensures that each node is visited only once.
+   - The DFS function starts by calling the recursive DFS function for the initial node `'5'`.
+
+2. **DFS Function (`dfs()`)**:
+   - **Input**: `visited`, `graph`, `node`
+   - **Process**:
+     - The starting node is checked. If it hasn’t been visited, it is printed and added to the `visited` set.
+     - For each neighbor of the current node:
+       - If the neighbor hasn't been visited yet, the DFS function is called recursively on that neighbor.
+   - **Output**: The order of nodes visited is printed as the traversal progresses.
+
+3. **Final Output**:
+   - The DFS traversal starts from the node `'5'` and explores as deeply as possible into the graph before backtracking. The nodes are visited in the order: `5 3 2 4 8 7`
+
+
+Uninformed Search Strategies (Explanation):
+- Uninformed strategies use only the available information in the problem.
+- Examples: 
+  - Breadth-First Search (BFS)
+  - Uniform-Cost Search
+  - Depth-First Search (DFS)
+  - Depth-Limited Search
+  - Iterative Deepening Search
+
+Depth-First Search (DFS) in Short:
+- DFS uses a stack (LIFO) to explore the graph.
+- It goes deep into one branch before backtracking, expanding nodes one by one.
+- Once a node is fully explored, the search backtracks to explore other branches.
+
+Algorithm for DFS:
+1. Initialize a stack with the root node.
+2. If the first node in the stack is the goal, stop and print "SUCCESS."
+3. If the node is not the goal, remove it from the stack and add it to the visited list.
+4. Add its unvisited children to the front of the stack.
+5. Repeat the process until the goal is found or the stack is empty.
+6. If the stack is empty and no goal is found, print "FAILURE."
+
+Performance Comparison for DFS:
+- Completeness: No (may get stuck in infinite loops or dead ends).
+- Optimality: No (does not guarantee the shortest path).
+- Time complexity: O(b^m), where 'b' is the branching factor and 'm' is the maximum depth.
+- Space complexity: O(b*m), where 'b' is the branching factor and 'm' is the maximum depth.
+
+Code Explanation (DFS Implementation in Python):
+- The code implements DFS using a Python dictionary as an adjacency list to represent the graph.
+- A set called 'visited' is used to track which nodes have been explored.
+- The `dfs` function recursively explores each node and prints it if it hasn't been visited yet.
+- The process continues until all nodes are visited or the search completes.
+
+

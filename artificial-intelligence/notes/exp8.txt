@@ -1,0 +1,78 @@
+!pip install scikit-fuzzy
+
+This program solves the tipping problem using fuzzy logic, where the tip is determined based on the quality of service and food. Fuzzy logic is used to handle the uncertainty in real-life decision-making, allowing for approximate reasoning rather than fixed, exact values.
+
+Fuzzy logic principles include:
+- Degrees of Membership: Membership in sets is represented with values between 0 and 1, allowing for more nuanced decisions.
+- Linguistic Variables: Terms like "good," "poor," and "average" describe conditions rather than precise values.
+- Fuzzy Sets: Elements belong to sets to varying degrees, not just true or false.
+- Fuzzy Operators: Operators like AND, OR, and NOT manipulate fuzzy sets to make decisions.
+- Fuzzy Rules and Inference: "If-then" rules define relationships, which are combined to draw conclusions.
+
+In this program:
+1. Membership functions for `quality`, `service`, and `tip` are defined, with `quality` and `service` values ranging from 0 to 10 and `tip` from 0 to 25.
+2. The `quality` and `service` variables have predefined fuzzy sets (poor, average, good), automatically created using `automf(3)`, while custom sets for `tip` (low, medium, high) are defined using triangular membership functions.
+3. Fuzzy rules are defined:
+   - If the quality or service is poor, the tip is low.
+   - If the service is average, the tip is medium.
+   - If the service or quality is good, the tip is high.
+4. A control system is created using these rules, and the system computes the tip based on inputs (quality = 6.5 and service = 9.8).
+5. The computed tip value is printed, and the membership functions for the tip are visualized.
+
+This method allows a fuzzy system to calculate the appropriate tip based on imprecise inputs, providing a more flexible solution than strict rule-based systems.
+
+The program relies on the `scikit-fuzzy` library for implementing fuzzy logic and simulating the tipping process.
+
+The given code is an implementation of the tipping problem using fuzzy logic. Here's an explanation of each part of the code:
+
+1. **Import Libraries**:
+   - `numpy`: Used to create numerical arrays that define the range of values for different variables.
+   - `skfuzzy`: A library for fuzzy logic control. It is used here for defining fuzzy sets and rules.
+   - `control`: A submodule of `skfuzzy` that is used to define fuzzy logic systems and simulate them.
+
+2. **Define Universe Variables**:
+   - `quality`: An `Antecedent` (input variable) that represents the quality of service or food, with values ranging from 0 to 10.
+   - `service`: Another `Antecedent` (input variable) representing the service level, also ranging from 0 to 10.
+   - `tip`: A `Consequent` (output variable) representing the amount of the tip, ranging from 0 to 25.
+
+3. **Define Membership Functions for Input Variables**:
+   - `quality.automf(3)`: Automatically generates three fuzzy membership functions (poor, average, good) for the quality variable.
+   - `service.automf(3)`: Similarly, generates three fuzzy membership functions for the service variable.
+
+4. **Define Membership Functions for the Output Variable (Tip)**:
+   - `tip['low'] = fuzz.trimf(tip.universe, [0, 0, 13])`: Defines a triangular membership function for a low tip, with the tip value ranging from 0 to 13.
+   - `tip['medium'] = fuzz.trimf(tip.universe, [0, 13, 25])`: Defines a triangular membership function for a medium tip, with values between 0 and 25.
+   - `tip['high'] = fuzz.trimf(tip.universe, [13, 25, 25])`: Defines a triangular membership function for a high tip, with values between 13 and 25.
+
+5. **Visualize Membership Functions**:
+   - `quality['average'].view()`: Visualizes the "average" membership function for the quality variable.
+   - `service.view()`: Visualizes all the membership functions for the service variable.
+   - `tip.view()`: Visualizes all the membership functions for the tip variable.
+
+6. **Define Fuzzy Rules**:
+   - `rule1 = ctrl.Rule(quality['poor'] | service['poor'], tip['low'])`: Defines a rule that if the quality or service is poor, the tip will be low.
+   - `rule2 = ctrl.Rule(service['average'], tip['medium'])`: Defines a rule that if the service is average, the tip will be medium.
+   - `rule3 = ctrl.Rule(service['good'] | quality['good'], tip['high'])`: Defines a rule that if the quality or service is good, the tip will be high.
+
+7. **Visualize One of the Rules**:
+   - `rule1.view()`: Visualizes the first rule, showing the relationship between poor quality/service and the resulting low tip.
+
+8. **Create the Control System**:
+   - `tipping_ctrl = ctrl.ControlSystem([rule1, rule2, rule3])`: Creates a fuzzy control system using the defined rules.
+   - `tipping = ctrl.ControlSystemSimulation(tipping_ctrl)`: Initializes the simulation of the control system.
+
+9. **Pass Inputs to the Control System**:
+   - `tipping.input['quality'] = 6.5`: Sets the quality input to 6.5 (a value between poor and average).
+   - `tipping.input['service'] = 9.8`: Sets the service input to 9.8 (a value between good and excellent).
+
+10. **Compute the Output**:
+    - `tipping.compute()`: Computes the output based on the input values using the fuzzy logic system.
+
+11. **Print the Output**:
+    - `print(tipping.output['tip'])`: Prints the computed tip value.
+
+12. **Visualize the Result**:
+    - `tip.view(sim=tipping)`: Visualizes the tip result after the fuzzy system has computed the output.
+
+In summary, the code creates a fuzzy logic system to determine the tip based on the quality and service inputs. It uses fuzzy membership functions to represent vague terms (such as poor, good, and average) and applies fuzzy rules to make the decision. The output is visualized and displayed.
+

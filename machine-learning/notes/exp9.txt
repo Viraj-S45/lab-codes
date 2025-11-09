@@ -1,0 +1,179 @@
+Experiment 9: Principal Component Analysis (PCA)
+
+---
+
+**AIM:**
+To understand and implement the Principal Component Analysis (PCA) algorithm on a real-world dataset to reduce dimensionality and analyze the results.
+
+---
+
+**THEORY OVERVIEW:**
+
+Principal Component Analysis (PCA) is a **dimensionality reduction technique** used to reduce the number of input variables in a dataset while retaining as much variability (information) as possible. It transforms the original correlated variables into a new set of uncorrelated variables called **Principal Components (PCs)**.
+
+Each principal component is a linear combination of the original features, ordered such that:
+
+* The **first principal component (PC1)** captures the maximum variance.
+* The **second principal component (PC2)** captures the maximum remaining variance orthogonal to PC1, and so on.
+
+### **Why PCA is Needed:**
+
+* To reduce noise and redundant data.
+* To simplify visualization and model interpretation.
+* To speed up machine learning algorithms.
+* To handle multicollinearity between features.
+
+---
+
+**KEY MATHEMATICAL CONCEPTS:**
+
+1. **Standardization:**
+   Before applying PCA, the dataset must be standardized so that each feature contributes equally.
+   Formula:
+   Z = (X - μ) / σ
+   Where X is the feature value, μ is the mean, and σ is the standard deviation.
+
+2. **Covariance Matrix:**
+   It measures how variables in the dataset vary with respect to each other.
+   Cov(X, Y) = Σ ( (Xi - X̄)(Yi - Ȳ) ) / (n - 1)
+
+3. **Eigenvectors and Eigenvalues:**
+
+   * **Eigenvectors** define the directions (principal components) where data varies the most.
+   * **Eigenvalues** tell us how much variance is explained by each eigenvector.
+
+   The relationship between them:
+   Σv = λv
+   Where Σ is the covariance matrix, v is the eigenvector, and λ is the eigenvalue.
+
+4. **Feature Vector:**
+   After sorting eigenvalues in descending order, select the top *k* eigenvectors corresponding to the largest eigenvalues. This forms the feature vector (Vk).
+
+5. **Data Projection:**
+   Transform the original standardized dataset into the new subspace using:
+   Y = Z × Vk
+   The result is a dataset represented in fewer dimensions.
+
+---
+
+**STEPS IN PCA:**
+
+1. Standardize the dataset.
+2. Compute the covariance matrix.
+3. Perform eigen decomposition to get eigenvalues and eigenvectors.
+4. Sort eigenvalues in descending order and select top *k* principal components.
+5. Transform the data into the new *k*-dimensional subspace.
+6. Visualize and analyze the variance retained.
+
+---
+
+**CODE EXPLANATION (Step-by-Step):**
+
+1. **Loading the Dataset:**
+   The Iris dataset from `sklearn.datasets` is loaded. It contains 4 numerical features describing flower measurements and 3 classes (species).
+
+2. **Standardizing the Data:**
+   Standardization ensures all features are on the same scale (mean = 0, variance = 1). This prevents features with large numeric ranges from dominating the results.
+
+3. **Covariance Matrix Calculation:**
+   The covariance matrix shows how each pair of variables in the dataset changes together. It helps identify the direction of maximum variance.
+
+4. **Eigen Decomposition:**
+   Eigenvalues and eigenvectors of the covariance matrix are calculated.
+
+   * Eigenvalues represent how much variance each principal component captures.
+   * Eigenvectors define the directions (axes) of those components.
+
+5. **Applying PCA using sklearn:**
+   The PCA algorithm is applied with `n_components=2` to reduce the dataset from 4D to 2D.
+   The explained variance ratio shows how much information (variance) each principal component retains.
+
+6. **Visualization:**
+   A 2D scatter plot displays data projected onto the first two principal components.
+
+   * Each color represents a species (class).
+   * The clustering shows how well PCA separates different classes visually.
+
+7. **Result DataFrame:**
+   The reduced dataset (PC1 and PC2) is combined with the target labels for easy interpretation.
+
+---
+
+**RESULTS AND OUTPUT ANALYSIS:**
+
+* The PCA reduced the 4-dimensional Iris dataset to 2 principal components.
+* The **explained variance ratio** shows the proportion of the dataset’s variance captured by each component (for example, PC1 ≈ 0.92, PC2 ≈ 0.05).
+* The **total variance retained** is the sum of explained variance ratios, showing how much information from the original data is preserved.
+* The scatter plot demonstrates that the species can be fairly well distinguished even after dimensionality reduction.
+
+---
+
+**CONCLUSION:**
+
+PCA successfully reduced the dataset dimensions from 4 to 2 while retaining most of the variance. It simplifies visualization and helps identify underlying patterns.
+PCA improves computational efficiency, reduces redundancy, and is often used as a preprocessing step for machine learning models to handle high-dimensional data efficiently.
+
+---
+
+**VIVA QUESTIONS AND ANSWERS:**
+
+1. **What is the purpose of PCA?**
+   PCA reduces the number of variables in a dataset while retaining most of the important information (variance). It simplifies data visualization and helps in noise reduction.
+
+2. **How do eigenvectors and eigenvalues relate to PCA?**
+   Eigenvectors define the directions (principal components) in which data varies the most, while eigenvalues represent the amount of variance explained by each eigenvector.
+
+3. **Why is it important to standardize data before applying PCA?**
+   Because PCA is sensitive to the scale of variables. Without standardization, features with larger ranges can dominate the principal components.
+
+4. **Can PCA be used for non-linear data?**
+   Standard PCA works best on linear data. For non-linear patterns, variants like **Kernel PCA** or **t-SNE** are used.
+
+---
+
+**ADDITIONAL POSSIBLE VIVA QUESTIONS:**
+
+5. **What is the difference between PCA and Linear Regression?**
+   PCA is unsupervised and focuses on maximizing variance (data representation), whereas linear regression is supervised and aims to minimize prediction error.
+
+6. **What are principal components?**
+   They are new orthogonal (uncorrelated) axes obtained after PCA transformation, each representing a combination of original features.
+
+7. **What does “explained variance” mean?**
+   It shows how much information (variance) of the original data is captured by each principal component.
+
+8. **Can PCA increase model accuracy?**
+   Not directly. However, it can **improve model efficiency and stability** by removing redundant or noisy features.
+
+9. **What happens if we choose too few components?**
+   Important information might be lost, leading to poor data representation and possibly lower model accuracy.
+
+10. **What are the limitations of PCA?**
+
+    * Assumes linear relationships.
+    * Sensitive to scaling.
+    * Difficult to interpret transformed features.
+    * May not perform well on non-linear data structures.
+
+11. **What is the geometric interpretation of PCA?**
+    PCA rotates the coordinate system such that the first axis aligns with the direction of maximum variance in the data.
+
+12. **What libraries are commonly used for PCA in Python?**
+    NumPy (for matrix operations), pandas (for data handling), matplotlib (for visualization), and scikit-learn (for PCA implementation).
+
+13. **How do we decide how many components to keep?**
+    By analyzing the **explained variance ratio** — keep enough components to capture about 95% of the total variance.
+
+---
+
+**SUMMARY QUICK RECAP FOR VIVA:**
+
+* PCA → dimensionality reduction, variance retention, uncorrelated features.
+* Steps → Standardize → Covariance Matrix → Eigen Decomposition → Select PCs → Transform Data.
+* Key formulas → Z = (X - μ)/σ; Σv = λv.
+* First PC → maximum variance; Second PC → next max orthogonal variance.
+* Use PCA → when data has many correlated features or visualization is needed.
+
+---
+
+**End of Experiment 9 Notes**

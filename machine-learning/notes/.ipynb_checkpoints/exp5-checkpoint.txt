@@ -1,0 +1,268 @@
+Experiment 5: Support Vector Machine (SVM)
+
+---
+
+**AIM:**
+To understand the Support Vector Machine (SVM) algorithm, its principles, and its application in classification tasks by implementing the algorithm on a sample dataset.
+
+---
+
+**OBJECTIVES:**
+
+1. To gain an understanding of the SVM algorithm and its theoretical foundations.
+2. To learn how to construct an SVM model for classification tasks.
+3. To implement an SVM algorithm and interpret its results.
+4. To evaluate the performance of the SVM model on classification problems.
+
+---
+
+**COURSE OUTCOMES:**
+
+* CO6: Evaluate the performance of classification models and interpret the results.
+
+---
+
+**HARDWARE / SOFTWARE REQUIRED:**
+
+* **Software:** Python (with libraries: scikit-learn, NumPy, pandas, matplotlib), Jupyter Notebook or any IDE.
+* **Hardware:** A system with minimum 4GB RAM and sufficient storage.
+
+---
+
+## THEORY
+
+### What is Support Vector Machine (SVM)?
+
+Support Vector Machine (SVM) is a **supervised machine learning algorithm** used for both **classification** and **regression** problems. However, it is mostly used for **classification**.
+SVM works by finding the **optimal hyperplane** that best separates different classes in a dataset.
+
+---
+
+### Key Concepts:
+
+1. **Hyperplane:**
+   A hyperplane is a decision boundary that separates the data points of different classes.
+
+   * For 2D data → it’s a line.
+   * For 3D data → it’s a plane.
+   * For higher dimensions → it’s a hyperplane.
+
+2. **Margin:**
+   The margin is the distance between the hyperplane and the closest data points from either class.
+   SVM aims to **maximize the margin** for better generalization.
+   The wider the margin, the better the classifier performs on unseen data.
+
+3. **Support Vectors:**
+   These are the **data points closest to the hyperplane**.
+   They are critical in defining the position and orientation of the hyperplane.
+   If you remove a support vector, the decision boundary will likely change.
+
+---
+
+### Mathematical Formulation:
+
+#### Linear SVM (Linearly Separable Data)
+
+For a dataset with labels ( y_i \in {-1, 1} ) and features ( x_i ):
+
+We want to find a hyperplane:
+[
+w^T x + b = 0
+]
+
+Optimization problem:
+[
+\text{Minimize } \frac{1}{2} ||w||^2
+]
+Subject to:
+[
+y_i (w^T x_i + b) \geq 1, \forall i
+]
+
+Here,
+
+* ( w ) = weight vector (defines orientation of the hyperplane)
+* ( b ) = bias (defines offset)
+* ( y_i ) = class label (+1 or -1)
+
+---
+
+#### Non-linear SVM (When Data is Not Linearly Separable)
+
+When data cannot be separated by a straight line, SVM uses a **kernel function** to project it into a higher-dimensional space where separation becomes possible.
+
+Common kernel functions:
+
+* **Linear Kernel:** ( K(x, x') = x^T x' )
+* **Polynomial Kernel:** ( K(x, x') = (x^T x' + c)^d )
+* **RBF (Radial Basis Function) Kernel:** ( K(x, x') = e^{-\gamma ||x - x'||^2} )
+* **Sigmoid Kernel:** ( K(x, x') = \tanh(\alpha x^T x' + c) )
+
+---
+
+### Advantages of SVM:
+
+* Works well on high-dimensional data.
+* Effective even with small datasets.
+* Provides a unique and optimal hyperplane solution.
+* Uses kernels to handle non-linear separations efficiently.
+
+### Disadvantages of SVM:
+
+* Computationally intensive for very large datasets.
+* Choice of kernel and hyperparameters (C, gamma) can affect performance.
+* Does not directly provide probability estimates.
+
+---
+
+## ALGORITHM / PROCEDURE
+
+**Algorithm Steps:**
+
+1. Start with a labeled dataset ( (x_i, y_i) ).
+2. Choose a kernel function (Linear / Polynomial / RBF).
+3. Formulate and solve the optimization problem to maximize the margin.
+4. Find parameters ( w ) and ( b ).
+5. Use the trained model to classify new data points.
+
+**Practical Implementation Steps:**
+
+1. Load and preprocess dataset (e.g., remove unwanted classes, standardize features).
+2. Split the data into training and testing sets.
+3. Train the SVM model using `SVC()` from `sklearn.svm`.
+4. Predict test labels and compute accuracy.
+5. Visualize the decision boundary and support vectors.
+
+---
+
+## CODE EXPLANATION (Conceptual Only)
+
+1. **Dataset Loading:**
+   The Iris dataset is loaded using sklearn’s built-in `datasets.load_iris()`.
+   Only the first two features and two classes are selected for a binary classification problem.
+
+2. **Data Splitting:**
+   The dataset is divided into training and testing sets using `train_test_split()`.
+   This helps evaluate model performance on unseen data.
+
+3. **Feature Standardization:**
+   Data is scaled using `StandardScaler()` to ensure all features contribute equally.
+   SVMs are sensitive to the scale of the input features.
+
+4. **Model Training:**
+   The model is trained using a **linear kernel** SVM (`SVC(kernel='linear')`).
+   The linear kernel tries to find the best linear hyperplane separating the two classes.
+
+5. **Prediction and Evaluation:**
+   The model predicts test data labels, and the accuracy is computed using `accuracy_score()`.
+
+6. **Visualization:**
+   A custom function plots:
+
+   * Data points (colored by class).
+   * The **decision boundary (hyperplane)**.
+   * The **margins** (lines at +1 and -1).
+   * **Support vectors** (highlighted points influencing the hyperplane).
+
+---
+
+## ANALYSIS
+
+* The SVM model successfully separates the two classes in the Iris dataset.
+* The linear kernel works well since the selected features are roughly linearly separable.
+* Key performance metric: **Accuracy** (measures how well the model classifies test data).
+* Visualization shows the margin and the support vectors, demonstrating SVM’s strength in defining optimal decision boundaries.
+
+---
+
+## CONCLUSION
+
+* SVM effectively classifies data by finding an optimal separating hyperplane.
+* It maximizes the margin, ensuring robust generalization.
+* The experiment demonstrates how kernel choice affects model performance.
+* Linear SVM performed well on the simplified Iris dataset, achieving high accuracy.
+* Objectives of understanding, implementing, and evaluating SVM were successfully met.
+
+---
+
+## VIVA QUESTIONS AND ANSWERS
+
+### **1. What is the main objective of the SVM algorithm?**
+
+To find an optimal hyperplane that maximizes the margin between different classes, ensuring good generalization on unseen data.
+
+### **2. What is the margin in SVM and why is it important?**
+
+The margin is the distance between the hyperplane and the nearest data points from each class.
+A larger margin means a better generalization and less overfitting.
+
+### **3. What are support vectors?**
+
+Support vectors are the data points that are closest to the hyperplane.
+They determine the position and orientation of the hyperplane.
+
+### **4. How does SVM handle non-linear data?**
+
+SVM uses **kernel functions** to transform non-linear data into a higher-dimensional space where it can be linearly separated.
+
+### **5. What is the difference between Linear and Non-Linear SVM?**
+
+* **Linear SVM:** Uses a straight line (or hyperplane) to separate classes.
+* **Non-Linear SVM:** Uses kernel functions to separate data in higher dimensions.
+
+### **6. What are common kernel functions used in SVM?**
+
+* Linear
+* Polynomial
+* RBF (Radial Basis Function)
+* Sigmoid
+
+### **7. What is the role of the regularization parameter C in SVM?**
+
+C controls the trade-off between maximizing the margin and minimizing classification error.
+
+* High C → less margin, focuses on minimizing misclassification.
+* Low C → larger margin, allows some misclassifications for better generalization.
+
+### **8. What does the gamma parameter do in an RBF kernel?**
+
+Gamma defines how far the influence of a single training example reaches.
+
+* High gamma → more complex boundary (possible overfitting).
+* Low gamma → smoother decision boundary.
+
+### **9. Why is feature scaling important for SVM?**
+
+SVMs use distances between points; unscaled features can dominate the distance computation, leading to poor performance.
+
+### **10. What happens if data is not separable even in higher dimensions?**
+
+SVM introduces a **soft margin** using slack variables, allowing some misclassifications to achieve a better balance.
+
+### **11. Can SVM be used for regression?**
+
+Yes, a variation called **Support Vector Regression (SVR)** is used for regression tasks.
+
+### **12. What is the decision function in SVM?**
+
+The decision function calculates the signed distance from the hyperplane.
+If positive → one class; if negative → another.
+
+### **13. What is the effect of increasing the number of features?**
+
+In high-dimensional spaces, SVM performs well as it can find a clear separation, but overfitting risk increases with noisy data.
+
+### **14. How are support vectors chosen?**
+
+Support vectors are automatically determined during training as the points lying closest to the decision boundary.
+
+### **15. What are some real-life applications of SVM?**
+
+* Text and email classification (spam filtering)
+* Image recognition
+* Bioinformatics (gene classification)
+* Handwriting digit recognition
+
+---
+
+**End of Experiment 5 – Support Vector Machine (SVM)**

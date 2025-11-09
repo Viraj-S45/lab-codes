@@ -1,0 +1,57 @@
+====================================
+Graph Diagram:
+====================================
+
+      5
+     / \
+    3   7
+   / \    \
+  2   4    8
+       \
+        9
+
+1. **Initialization**:
+   - `visited`: A list that tracks visited nodes.
+   - `queue`: A list that keeps track of nodes to visit next.
+   - The BFS function starts by adding the initial node `'5'` to both the `visited` list and the `queue`.
+
+2. **BFS Function (`bfs()`)**:
+   - **Input**: `visited`, `graph`, `node`
+   - **Process**:
+     - The starting node is marked as visited and added to the queue.
+     - While there are nodes in the queue:
+       - Pop the first node (`m`) from the queue.
+       - Print the node to show the order of traversal.
+       - For each neighbor of node `m`:
+         - If the neighbor is not visited, mark it as visited and add it to the queue.
+   - **Output**: The order of nodes visited is printed.
+
+3. **Final Output**:
+   - The BFS traversal prints nodes in the order they are visited: `5 3 7 2 4 8`
+
+
+Breadth-First Search (BFS) in Short:
+
+- What it does: BFS explores the search space level by level. It starts with the root node, then explores all its direct children, then their children, and so on.
+- How it works: 
+  1. Start with the root node in a queue.
+  2. Check if it’s the goal.
+  3. If not, remove it from the queue, add it to the visited list, and add its children to the queue.
+  4. Repeat until the goal is found or the queue is empty.
+- Key points:
+  - Completeness: Always finds the shallowest goal.
+  - Optimality: Guarantees the shortest path if path cost is non-decreasing.
+  - Time & Space Complexity: Both are O(b^d), where b is the branching factor and d is the depth of the goal.
+
+Algorithm for Breadth-First Search (BFS):
+
+1. Initialize an empty queue and add the root node.
+2. Initialize an empty visited list.
+3. While the queue is not empty:
+   a. Remove the first node from the queue.
+   b. If this node is the goal, print "SUCCESS" and stop.
+   c. Otherwise, add this node to the visited list.
+   d. Add all unvisited children of the current node to the back of the queue.
+4. If the queue becomes empty and the goal has not been found, print "FAILURE" and stop.
+
+   

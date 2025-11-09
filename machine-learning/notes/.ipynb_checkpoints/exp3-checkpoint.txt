@@ -1,0 +1,194 @@
+Experiment 3
+**Title:** Implement Logistic Regression using sklearn Python Library
+
+---
+
+### **Aim:**
+
+To implement logistic regression using the sklearn library in Python for binary classification.
+
+---
+
+### **Theory:**
+
+#### **What is Logistic Regression?**
+
+Logistic Regression is a **supervised machine learning algorithm** used for **classification problems**, typically when the output variable (dependent variable) is **categorical** — for example, yes/no, true/false, or class A/class B.
+
+Unlike **Linear Regression**, which predicts continuous numeric values, Logistic Regression predicts the **probability** of a sample belonging to a specific class.
+It outputs a value between **0 and 1**, which can be interpreted as a probability, and then a **threshold (usually 0.5)** is applied to classify the output.
+
+---
+
+### **Mathematical Background:**
+
+#### **1. Sigmoid Function:**
+
+Logistic Regression uses the **sigmoid (logistic) function** to map any real-valued number into a range between 0 and 1.
+
+**Formula:**
+  h(x) = 1 / (1 + e^(-z))
+where,
+  z = w₀ + w₁x₁ + w₂x₂ + ... + wₙxₙ
+
+Here:
+
+* `w₀` is the intercept (bias term)
+* `w₁, w₂, ..., wₙ` are model coefficients
+* `x₁, x₂, ..., xₙ` are input features
+
+The output `h(x)` represents the **probability** of the sample belonging to class 1.
+
+If h(x) > 0.5 → Predict class 1
+Else → Predict class 0
+
+---
+
+### **Key Concepts:**
+
+#### **Decision Boundary:**
+
+The decision boundary is the line (or hyperplane in higher dimensions) that separates the classes based on predicted probabilities. Logistic Regression assumes a **linear decision boundary** in feature space.
+
+#### **Loss Function:**
+
+The cost (loss) function used is the **Log Loss (Cross-Entropy Loss)**, defined as:
+  J(θ) = -(1/m) Σ [y log(h(x)) + (1 - y) log(1 - h(x))]
+This penalizes wrong predictions more heavily, ensuring better convergence.
+
+#### **Regularization:**
+
+Regularization helps prevent **overfitting** by penalizing large coefficients. sklearn’s LogisticRegression applies **L2 regularization (Ridge)** by default.
+
+#### **Why Logistic Regression for Classification:**
+
+* It predicts probabilities that can be thresholded for classification.
+* It works well for **linearly separable data**.
+* It provides interpretable coefficients.
+
+---
+
+### **Steps in Implementation (Using sklearn):**
+
+1. **Data Preprocessing:**
+   Load dataset, handle missing data if any, and split into features (X) and labels (y).
+
+2. **Splitting Data:**
+   Divide dataset into **training and testing sets** using `train_test_split()` — ensures the model is evaluated on unseen data.
+
+3. **Model Creation:**
+   Initialize the logistic regression model using `LogisticRegression()`.
+
+4. **Model Training:**
+   Fit the model using training data with `fit()` — this learns the best coefficients (weights).
+
+5. **Prediction:**
+   Use the trained model to predict labels for test data using `predict()`.
+
+6. **Model Evaluation:**
+   Compare predicted labels with true labels using metrics like **accuracy**, **confusion matrix**, or **classification report**.
+
+---
+
+### **Code Explanation (Conceptual Only):**
+
+* The **Iris dataset** is used — a classic dataset with 3 flower species.
+* To make it a binary classification problem, only one class (“Setosa”) is compared against the others (values converted to 0 and 1).
+* The data is split into training (70%) and testing (30%) subsets to train and evaluate the model.
+* A **Logistic Regression model** is created using sklearn’s `LogisticRegression` class.
+* The model is **trained** (fitted) using the training dataset to learn patterns.
+* The **test dataset** is then used to predict class labels.
+* Finally, the **accuracy score** is calculated to measure how well the model performs.
+
+---
+
+### **Conclusion:**
+
+* Logistic Regression is a fundamental and powerful classification algorithm.
+* It models the relationship between input features and a binary target using the **sigmoid function**.
+* sklearn simplifies the process through high-level functions for model building, training, and evaluation.
+* The accuracy and performance depend heavily on data quality, preprocessing, and feature selection.
+
+---
+
+### **Viva Questions and Answers:**
+
+**1. What is the difference between Logistic Regression and Linear Regression?**
+
+* **Linear Regression** predicts continuous numeric values.
+* **Logistic Regression** predicts probabilities for classification (categorical output).
+* Logistic Regression uses the **sigmoid function**, whereas Linear Regression fits a straight line.
+
+**2. Explain the sigmoid function and its role in logistic regression.**
+The sigmoid function maps any real value to the range (0,1), representing a probability.
+It ensures outputs are interpretable as probabilities for classification.
+
+**3. Why is logistic regression used for classification and not regression tasks?**
+Because its output is a probability (bounded between 0 and 1), not a continuous numeric value.
+It’s specifically designed to predict discrete categories.
+
+**4. How do you interpret the coefficients in logistic regression?**
+Each coefficient represents the **change in the log-odds** of the outcome for a one-unit increase in the corresponding feature, keeping others constant.
+
+**5. What does the `fit()` method do in sklearn's logistic regression?**
+It trains the model by finding the best-fitting parameters (weights) that minimize the cost function on the training data.
+
+**6. How can you evaluate the performance of a logistic regression model?**
+Using:
+
+* **Accuracy score**
+* **Confusion matrix**
+* **Precision, Recall, F1-score**
+* **ROC curve and AUC score**
+
+**7. Explain the concept of regularization in logistic regression.**
+Regularization prevents overfitting by penalizing large coefficients.
+
+* **L1 (Lasso):** Promotes sparsity (some coefficients become zero).
+* **L2 (Ridge):** Reduces large coefficient magnitudes without zeroing them.
+
+**8. What happens if the data is not linearly separable?**
+Logistic Regression may not perform well.
+Possible solutions:
+
+* Add **polynomial features** or interaction terms.
+* Use **non-linear kernels** or switch to models like **SVM** or **Neural Networks**.
+
+---
+
+### **Additional Possible Viva Questions:**
+
+**9. What is the decision boundary in logistic regression?**
+A linear separator that divides data points of different classes based on model coefficients.
+
+**10. What is multicollinearity, and how does it affect logistic regression?**
+When features are highly correlated, it can make coefficient estimates unstable.
+It can be reduced by removing redundant features or using regularization.
+
+**11. Can logistic regression handle multiclass classification?**
+Yes. sklearn’s `LogisticRegression` supports **multinomial classification** using the **“one-vs-rest” (OvR)** or **softmax** approach.
+
+**12. What assumptions does logistic regression make?**
+
+* The relationship between features and log-odds is linear.
+* Features are independent (no multicollinearity).
+* There is little to no noise/outliers in the data.
+
+**13. How does sklearn handle regularization by default?**
+By default, it applies **L2 regularization** to improve generalization and prevent overfitting.
+
+**14. What is the difference between `predict()` and `predict_proba()`?**
+
+* `predict()` gives the final class labels (0 or 1).
+* `predict_proba()` gives the probabilities of each class (values between 0 and 1).
+
+**15. How is logistic regression optimized internally in sklearn?**
+It uses optimization algorithms like **Liblinear**, **lbfgs**, or **saga** to minimize the loss function.
+
+---
+
+### **Final Summary:**
+
+Logistic Regression is a widely used, interpretable, and efficient classification algorithm that leverages the sigmoid function to output probabilities. sklearn provides a straightforward API to train, test, and evaluate models with minimal effort, making it a strong baseline for binary and multiclass classification problems.
+
+**End of Experiment 3**

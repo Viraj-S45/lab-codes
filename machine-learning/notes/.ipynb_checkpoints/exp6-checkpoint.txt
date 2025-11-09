@@ -1,0 +1,255 @@
+**EXPERIMENT 6: Decision Tree and Random Forest**
+
+---
+
+### **AIM:**
+
+To understand and implement Decision Tree and Random Forest algorithms for classification using Python, and to evaluate their performance on a sample dataset.
+
+---
+
+### **OBJECTIVES:**
+
+1. To learn the working principles of Decision Tree and Random Forest algorithms.
+2. To implement both models using the scikit-learn library.
+3. To analyze and compare their performance.
+4. To visualize the Decision Tree structure and interpret model results.
+
+---
+
+### **COURSE OUTCOMES:**
+
+* CO6: Evaluate the performance of classification models and interpret their results.
+
+---
+
+### **HARDWARE / SOFTWARE REQUIRED:**
+
+* **Software:** Python, scikit-learn, pandas, numpy, matplotlib.
+* **Hardware:** Computer with minimum 4GB RAM and sufficient storage.
+
+---
+
+## **THEORY**
+
+### **1. Decision Tree Classifier**
+
+A **Decision Tree** is a **supervised learning algorithm** used for both **classification** and **regression** tasks. It splits the data into branches based on feature values, forming a tree-like structure.
+
+#### **Working Principle:**
+
+* The tree starts from a **root node** containing the entire dataset.
+* At each internal node, the dataset is **split** based on the most significant attribute using measures like:
+
+  * **Gini Index**
+  * **Entropy / Information Gain**
+* The splitting continues recursively until:
+
+  * All data points in a node belong to a single class (pure node), or
+  * A maximum depth or stopping criterion is reached.
+* The final nodes are called **leaf nodes**, representing predicted class labels.
+
+#### **Advantages:**
+
+* Easy to interpret and visualize.
+* Handles both numerical and categorical data.
+* Requires little data preprocessing (no need for feature scaling).
+
+#### **Disadvantages:**
+
+* Prone to **overfitting**.
+* Small variations in data can lead to different trees (unstable).
+* Less effective for continuous variables without pruning.
+
+---
+
+### **2. Random Forest Classifier**
+
+A **Random Forest** is an **ensemble learning method** that builds **multiple decision trees** and combines their results to improve accuracy and reduce overfitting.
+
+#### **Working Principle:**
+
+* Creates multiple **Decision Trees** using different random subsets of data and features.
+* Each tree independently predicts the output.
+* The **majority vote** (for classification) or **average prediction** (for regression) determines the final result.
+
+This approach improves generalization and robustness compared to a single Decision Tree.
+
+#### **Advantages:**
+
+* Higher accuracy than a single Decision Tree.
+* Reduces overfitting by averaging multiple trees.
+* Handles missing values and large datasets effectively.
+
+#### **Disadvantages:**
+
+* More computationally expensive.
+* Harder to interpret due to many trees (“black box”).
+
+---
+
+### **3. Key Terms:**
+
+* **Entropy:** Measure of impurity or randomness in the dataset.
+* **Information Gain:** Reduction in entropy after a dataset is split based on an attribute.
+* **Gini Index:** Measures impurity based on probability of incorrect classification.
+* **Overfitting:** When a model performs well on training data but poorly on unseen data.
+* **Ensemble Learning:** Combining multiple models to improve performance.
+
+---
+
+## **ALGORITHM / PROCEDURE**
+
+1. Load the dataset (Iris dataset in this case).
+2. Split the dataset into **training** and **testing** sets.
+3. Train a **Decision Tree classifier** on the training data.
+4. Evaluate its performance on the testing data.
+5. Visualize the Decision Tree to understand feature splits.
+6. Train a **Random Forest classifier** on the same data.
+7. Compare accuracy and performance between Decision Tree and Random Forest models.
+
+---
+
+## **CODE EXPLANATION (Conceptual Only)**
+
+1. **Dataset Loading:**
+   The Iris dataset is loaded, containing 150 samples and 3 classes of flowers. Each instance has four features (sepal and petal dimensions).
+
+2. **Data Splitting:**
+   The dataset is split into 70% training data and 30% testing data. This helps measure how well the model generalizes to unseen samples.
+
+3. **Decision Tree Model Training:**
+   A Decision Tree Classifier is trained using the training set. It automatically selects the best attributes to split the data for maximum purity.
+
+4. **Model Evaluation (Decision Tree):**
+   The trained model predicts class labels on the test data.
+
+   * **Accuracy**: Ratio of correctly predicted samples.
+   * **Classification Report**: Displays precision, recall, and F1-score for each class.
+
+5. **Decision Tree Visualization:**
+   The structure of the tree is visualized to see how the model splits data at each node. The root node shows the most important decision feature.
+
+6. **Random Forest Model Training:**
+   A Random Forest model with 100 trees is trained. Each tree is built on a random subset of the data, improving generalization.
+
+7. **Model Evaluation (Random Forest):**
+   Similar metrics are computed for the Random Forest model. Generally, accuracy is higher and overfitting is lower compared to a single Decision Tree.
+
+---
+
+## **ANALYSIS**
+
+* The **Decision Tree** provided clear interpretability and good accuracy on the Iris dataset.
+* The **Random Forest** model achieved slightly better accuracy and stability due to ensemble averaging.
+* Random Forests reduce the risk of overfitting while maintaining high performance.
+* Visualization of the Decision Tree helped understand which features (like petal length and width) are most important for classification.
+
+---
+
+## **CONCLUSION**
+
+* Decision Tree and Random Forest are powerful classification algorithms.
+* Decision Trees are simple and interpretable but prone to overfitting.
+* Random Forests improve accuracy and robustness through ensemble averaging.
+* On the Iris dataset, both models performed well, with Random Forest showing slightly better generalization.
+* The experiment achieved its objectives of understanding, implementing, and comparing tree-based models.
+
+---
+
+## **VIVA QUESTIONS AND ANSWERS**
+
+### **1. What is a Decision Tree?**
+
+A Decision Tree is a model that splits data into branches based on feature values, forming a tree-like structure for classification or regression.
+
+### **2. What is the main goal of a Decision Tree?**
+
+To divide the dataset into subsets that are as pure as possible in terms of class labels.
+
+### **3. What is Entropy?**
+
+Entropy measures the amount of disorder or impurity in the dataset. Lower entropy means purer nodes.
+
+### **4. What is Information Gain?**
+
+Information Gain measures how much uncertainty in the dataset decreases after splitting on a particular feature.
+
+### **5. What is the Gini Index?**
+
+A measure of node impurity used by the CART algorithm. A Gini Index of 0 means perfect purity.
+
+### **6. What is Overfitting in Decision Trees?**
+
+When the tree becomes too complex, fitting training data perfectly but performing poorly on test data.
+
+### **7. How can we avoid overfitting in Decision Trees?**
+
+By using techniques like pruning, setting maximum depth, or using ensemble methods like Random Forest.
+
+### **8. What is a Random Forest?**
+
+Random Forest is an ensemble of Decision Trees where each tree is trained on a random subset of data and features.
+
+### **9. How does Random Forest improve accuracy?**
+
+It averages the predictions of multiple trees, reducing variance and overfitting.
+
+### **10. What are the key hyperparameters in Random Forest?**
+
+* `n_estimators`: Number of trees in the forest.
+* `max_depth`: Maximum depth of each tree.
+* `random_state`: Ensures reproducibility.
+
+### **11. What is the difference between Decision Tree and Random Forest?**
+
+| Aspect           | Decision Tree | Random Forest     |
+| ---------------- | ------------- | ----------------- |
+| Model Type       | Single tree   | Ensemble of trees |
+| Overfitting      | High          | Low               |
+| Interpretability | High          | Low               |
+| Accuracy         | Moderate      | High              |
+
+### **12. What is Bagging?**
+
+Bagging (Bootstrap Aggregating) is a technique where multiple models are trained on random subsets of data to reduce variance.
+
+### **13. Why does Random Forest use random subsets of features?**
+
+To ensure trees are diverse, preventing them from making correlated errors.
+
+### **14. What is Feature Importance in Random Forest?**
+
+It indicates how much each feature contributes to model predictions, helping identify significant attributes.
+
+### **15. Can Random Forest handle missing data?**
+
+Yes, Random Forest can handle missing data better than most models since each tree can use different features.
+
+### **16. What evaluation metrics are used in this experiment?**
+
+Accuracy, Precision, Recall, F1-score (from classification report).
+
+### **17. Why use the Iris dataset?**
+
+It’s a simple, well-known dataset for classification with clear separations between classes.
+
+### **18. What library provides Decision Tree and Random Forest in Python?**
+
+`sklearn.tree.DecisionTreeClassifier` and `sklearn.ensemble.RandomForestClassifier`.
+
+### **19. What visualization was performed in this experiment?**
+
+The structure of the Decision Tree was plotted showing decision nodes and leaf nodes.
+
+### **20. What are some real-world applications of Decision Trees and Random Forests?**
+
+* Medical diagnosis
+* Loan approval systems
+* Fraud detection
+* Customer churn prediction
+* Image and speech recognition
+
+---
+
+**End of Experiment 6 – Decision Tree and Random Forest**

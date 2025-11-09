@@ -1,0 +1,225 @@
+EXPERIMENT NO. 2  
+IMPLEMENT SIMPLE, MULTIVARIATE AND POLYNOMIAL LINEAR REGRESSION MODELS  
+
+------------------------------------------------------------
+AIM:  
+To implement simple, multivariate, and polynomial linear regression models using Python and scikit-learn.
+
+------------------------------------------------------------
+THEORY:  
+
+### REGRESSION MODELS  
+Regression models are used to predict a **continuous output variable** based on one or more input features. The main objective of regression is to find a relationship (mathematical function) that best fits the data, often by minimizing the difference between predicted and actual values.
+
+There are different types of regression models, each suited for different data relationships:
+
+---
+
+### 1. SIMPLE LINEAR REGRESSION  
+**Concept:**  
+Simple linear regression models the relationship between one independent variable (x) and one dependent variable (y). The model assumes a linear relationship — that is, as x increases or decreases, y changes proportionally.
+
+**Equation:**  
+    y = β₀ + β₁x + ε  
+
+Where:  
+- y → dependent variable (target/output)  
+- x → independent variable (input feature)  
+- β₀ → intercept (value of y when x = 0)  
+- β₁ → slope (rate of change in y with respect to x)  
+- ε → error term (represents randomness or noise)
+
+**Goal:**  
+To find the line of best fit — the one that minimizes the sum of squared errors between predicted and actual values.
+
+**Use Cases:**  
+- Predicting sales based on advertising budget  
+- Predicting height based on age  
+- Predicting temperature based on humidity  
+
+---
+
+### 2. MULTIVARIATE (MULTIPLE) LINEAR REGRESSION  
+**Concept:**  
+Multivariate linear regression extends simple linear regression to include **multiple independent variables**. Instead of fitting a line, the model fits a **hyperplane** in higher dimensions.
+
+**Equation:**  
+    y = β₀ + β₁x₁ + β₂x₂ + ... + βₙxₙ + ε  
+
+Where:  
+- x₁, x₂, ..., xₙ → multiple features  
+- β₁, β₂, ..., βₙ → coefficients (representing the influence of each feature)  
+- β₀ → intercept  
+
+**Goal:**  
+To model how multiple factors together affect the target variable.
+
+**Use Cases:**  
+- Predicting house prices using size, number of rooms, and location  
+- Predicting sales using TV, radio, and newspaper advertising spend  
+- Predicting weather using humidity and wind speed  
+
+---
+
+### 3. POLYNOMIAL REGRESSION  
+**Concept:**  
+Polynomial regression is an extension of linear regression where the relationship between the variables is modeled as an nth degree polynomial. It helps capture **non-linear relationships**.
+
+**Equation (for one variable):**  
+    y = β₀ + β₁x + β₂x² + β₃x³ + ... + βd xᵈ + ε  
+
+Where:  
+- d → degree of the polynomial  
+- Adding polynomial terms (like x², x³) allows the model to fit curves instead of just straight lines.
+
+**Goal:**  
+To fit data where the relationship between variables is curved or non-linear.
+
+**Use Cases:**  
+- Modeling growth rates  
+- Predicting acceleration vs. time  
+- Modeling temperature variations over time  
+
+---
+
+### CONCLUSION:  
+Regression models are powerful predictive tools that help understand relationships between variables.  
+- **Simple Linear Regression** captures relationships between one feature and a target.  
+- **Multivariate Regression** accounts for multiple influencing factors.  
+- **Polynomial Regression** models complex, curved relationships.  
+
+By implementing these models, we can analyze and forecast outcomes more accurately depending on the problem at hand.
+
+------------------------------------------------------------
+CODE EXPLANATION (CONCEPTUAL):
+
+### SIMPLE LINEAR REGRESSION
+
+In the first part of the experiment, we perform **Simple Linear Regression** using a single feature — humidity — to predict the target variable, temperature.
+
+- The data for humidity (X) and temperature (y) is provided as numerical arrays.
+- The model is trained using `LinearRegression()` which automatically finds the **best-fit line** through the data.
+- The line is represented by the equation **y = β₀ + β₁x**, where:
+  - β₀ is the intercept — the predicted temperature when humidity is zero.
+  - β₁ is the slope — how much the temperature changes when humidity increases by 1%.
+- After training, the model can predict temperature for a new humidity value (for example, 68%).
+- The output also includes the model’s intercept and coefficient (slope), showing how the temperature decreases as humidity increases.
+
+**Key takeaway:**  
+Simple Linear Regression finds a straight-line relationship between one input and one output. It’s best used when the relationship between variables looks roughly linear on a graph.
+
+---
+
+### MULTIVARIATE LINEAR REGRESSION
+
+The second part introduces **two input features** — humidity and wind speed — to predict temperature.  
+This is known as **Multivariate (or Multiple) Linear Regression**.
+
+- Instead of a line, the model fits a **plane (or hyperplane)** in higher-dimensional space.
+- The equation becomes: **y = β₀ + β₁x₁ + β₂x₂**,  
+  where x₁ = humidity and x₂ = wind speed.
+- The model learns different coefficients for each feature, showing how each factor individually affects temperature.
+- For example, as humidity increases, temperature might drop, while an increase in wind speed might have a smaller or larger effect depending on data.
+- Once trained, the model can predict temperature for new combinations of humidity and wind speed.
+
+**Key takeaway:**  
+Multivariate regression is more powerful than simple regression because it considers multiple factors at once, leading to more accurate predictions.
+
+---
+
+### POLYNOMIAL REGRESSION
+
+The third part demonstrates **Polynomial Regression**, which allows modeling **non-linear relationships**.
+
+- The idea is to include **polynomial terms** (like x², x³, etc.) in the feature set.
+- For example, if humidity and temperature don’t follow a straight-line trend, adding x² helps capture the curvature.
+- The equation now looks like: **y = β₀ + β₁x + β₂x²**.
+- Even though the equation includes powers of x, it’s still **linear in the coefficients**, so it uses the same linear regression algorithm internally.
+- The model learns the best-fitting **curve** instead of a straight line, which often gives better results for real-world data that is non-linear.
+- The coefficients here show how each polynomial term contributes to the overall prediction.
+
+**Key takeaway:**  
+Polynomial regression is ideal when the data shows curvature or non-linear trends. However, using too high a degree can lead to **overfitting**, where the model fits noise rather than the actual pattern.
+
+---
+
+------------------------------------------------------------
+VIVA QUESTIONS AND ANSWERS:
+
+1. **Difference between simple and multivariate linear regression:**  
+   - Simple regression uses one independent variable, while multivariate regression uses two or more.  
+   - Simple regression fits a line; multivariate fits a plane or hyperplane.
+
+2. **Why use polynomial regression instead of simple linear regression?**  
+   - Because polynomial regression can model curved, non-linear relationships that a straight line cannot capture.
+
+3. **Meaning of ‘coefficient’ in regression:**  
+   - A coefficient shows how much the target variable changes when a particular feature increases by one unit, keeping others constant.
+
+4. **How to evaluate a regression model:**  
+   - Using performance metrics such as:
+     - **R² (coefficient of determination):** Measures how well the model fits the data.
+     - **Mean Squared Error (MSE):** Average of squared differences between predicted and actual values.
+     - **Root Mean Squared Error (RMSE):** Square root of MSE; represents prediction error in the same unit as the target.
+     - **Mean Absolute Error (MAE):** Average of absolute differences between predicted and actual values.
+
+5. **Can regression models be used for classification problems?**  
+   - No, because regression predicts continuous outcomes, while classification deals with categorical outcomes.  
+     However, **logistic regression** is a related algorithm used for classification.
+
+---
+
+### ADDITIONAL VIVA QUESTIONS:
+
+6. **What does the intercept represent?**  
+   - It’s the predicted value of the dependent variable when all input features are zero.
+
+7. **What are the key assumptions of linear regression?**  
+   - Linearity of relationship  
+   - Independence of errors  
+   - Constant variance of errors (homoscedasticity)  
+   - Normally distributed residuals  
+
+8. **What is overfitting in polynomial regression?**  
+   - Overfitting happens when the model fits the training data too closely, capturing random noise instead of the actual pattern.  
+     This leads to poor performance on new data.
+
+9. **What is multicollinearity?**  
+   - When two or more independent variables are highly correlated with each other, making it hard to determine each variable’s true effect.
+
+10. **How can regression models be visualized?**  
+    - Simple regression: plot data points and the best-fit line.  
+    - Multivariate regression: use 3D surface plots or contour plots.  
+    - Polynomial regression: plot the curve fitting the data.
+
+11. **Why is regression important in data science?**  
+    - It’s used for prediction, forecasting, and understanding how variables influence outcomes.  
+    - It also helps in identifying trends and relationships in data.
+
+12. **What are residuals?**  
+    - Residuals are the differences between actual and predicted values.  
+      They indicate how well the model fits each data point.
+
+13. **What happens if we add irrelevant features in multivariate regression?**  
+    - The model becomes more complex without improving accuracy, and it may generalize poorly (overfitting risk).
+
+14. **What is regularization in regression?**  
+    - A technique (like Ridge or Lasso regression) that adds a penalty for large coefficients to prevent overfitting.
+
+15. **What is the difference between training and testing data?**  
+    - Training data is used to build the model, while testing data evaluates how well the model performs on unseen data.
+
+---
+
+------------------------------------------------------------
+CONCLUSION:
+
+Regression analysis is one of the most fundamental concepts in machine learning and data analytics.  
+- **Simple Linear Regression** explains the direct relationship between a single variable and a target.  
+- **Multivariate Regression** extends this to multiple variables for better predictions.  
+- **Polynomial Regression** allows the model to capture non-linear behavior.  
+
+By understanding and implementing these regression types, we can effectively analyze, interpret, and predict real-world continuous data, which is crucial in fields like economics, engineering, environmental science, and more.
+
+
+

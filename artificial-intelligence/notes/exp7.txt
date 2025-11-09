@@ -1,0 +1,93 @@
+====================================
+Experiment No. 7
+====================================
+
+pip install aima
+
+A Knowledge Base (KB) is a set of sentences expressed in a knowledge representation language, which asserts facts about the world. In this experiment, we construct a knowledge base and apply inference using Forward Chaining (FC).
+
+Features of a KB:
+- You can add new sentences (using "TELL") and query what is known (using "ASK").
+- Inference is the process of deriving new sentences from the existing ones.
+- The new sentences are based on the knowledge already provided to the KB.
+
+Whenever the agent program is invoked, it does the following:
+1) It TELLS the KB what it perceives.
+2) It ASKS the KB what action it should perform.
+3) The agent records its choice with "TELL" and executes the action.
+
+### Explanation of the Knowledge Base (KB) Setup:
+
+1. **Creating the Knowledge Base (KB)**:
+   - First-order logic clauses (rules and facts) are created to represent knowledge. 
+   - The knowledge base includes facts such as:
+     - `Enemy(Nono, America)`
+     - `Owns(Nono, M1)`
+     - `Missile(M1)`
+   - These facts are expressed in logical terms.
+
+2. **Adding Rules**:
+   - In addition to facts, rules are also added to the knowledge base. 
+   - Example rule: `(American(x) & Weapon(y) & Sells(x, y, z) & Hostile(z)) ==> Criminal(x)`, which connects multiple conditions to derive new knowledge.
+   
+3. **Querying the Knowledge Base**:
+   - After adding facts and rules, the program queries the knowledge base to infer new information.
+   - The program checks whether a person is `Hostile(x)` or `Criminal(x)` based on the current knowledge base.
+
+4. **Inference**:
+   - Inference is performed using Forward Chaining (FC), where new facts are derived from existing facts and rules.
+   - The `fol_fc_ask` method is used to query the knowledge base.
+
+5. **Printing the Results**:
+   - After the inference, the program prints the results of the queries, showing which entities are hostile and which are criminals based on the knowledge in the KB.
+
+### Conclusion:
+This experiment demonstrates how to represent knowledge in a knowledge base and apply inference techniques like Forward Chaining (FC) to draw conclusions. We also explored how the agent communicates with the KB and queries it to perform reasoning tasks.
+
+### Viva Questions:
+- What is planning?
+- How does a learning agent work?
+- Explain the monkey-banana problem in detail.
+
+====================================
+Code Explanation
+====================================
+
+1. **Importing Required Libraries**:
+   - `import aima.utils`: This imports utility functions from the AIMA (Artificial Intelligence: A Modern Approach) library. It provides functions for handling expressions in first-order logic.
+   - `import aima.logic`: This imports logical functions from the AIMA library, including the functionality for dealing with First-Order Logic (FOL) and knowledge bases.
+
+2. **Main Function**:
+   - The `main()` function is the entry point for the program. It is where the knowledge base (KB) is created, rules and facts are added, and queries are made to infer new information.
+
+3. **Creating the Knowledge Base**:
+   - A list `clauses` is created to hold logical clauses that represent facts and rules. Each clause is an expression in first-order logic (FOL).
+   - Some of the clauses represent facts such as:
+     - `Enemy(Nono, America)`: This fact indicates that "Nono" is an enemy of America.
+     - `Owns(Nono, M1)`: This fact represents that "Nono" owns a missile "M1".
+     - `Missile(M1)`: This fact indicates that "M1" is a missile.
+   - Rules are also added. For example:
+     - `(American(x) & Weapon(y) & Sells(x, y, z) & Hostile(z)) ==> Criminal(x)`: This rule indicates that if an American sells weapons to a hostile entity, they are considered a criminal.
+
+4. **Creating the First-Order Logic Knowledge Base (KB)**:
+   - The `FolKB(clauses)` method from `aima.logic` creates a First-Order Logic knowledge base (`KB`) using the list of clauses.
+
+5. **Adding Facts to the Knowledge Base**:
+   - The `tell()` function is used to add more facts to the knowledge base. For example:
+     - `KB.tell(aima.utils.expr('Enemy(Coco, America)'))`: This adds the fact that "Coco" is an enemy of America.
+     - `KB.tell(aima.utils.expr("Enemy(x, America) ==> Hostile(x)"))`: This rule is added to the KB, which states that any entity "x" that is an enemy of America is considered hostile.
+
+6. **Inference using Forward Chaining (FC)**:
+   - The `fol_fc_ask()` method is used to perform inference using Forward Chaining. This method queries the KB to derive new facts based on the existing facts and rules.
+   - For example:
+     - `hostile = aima.logic.fol_fc_ask(KB, aima.utils.expr('Hostile(x)'))`: This queries the KB to find all entities that are hostile.
+     - `criminal = aima.logic.fol_fc_ask(KB, aima.utils.expr('Criminal(x)'))`: This queries the KB to find all entities that are criminals.
+
+7. **Printing the Results**:
+   - The program prints the results of the queries using `print()` statements. 
+     - For example, it prints the entities that are hostile and criminal based on the knowledge base.
+
+8. **Program Execution**:
+   - The `if __name__ == "__main__": main()` ensures that the `main()` function is executed when the script is run. This allows the agent to interact with the KB and perform the reasoning.
+
+====================================

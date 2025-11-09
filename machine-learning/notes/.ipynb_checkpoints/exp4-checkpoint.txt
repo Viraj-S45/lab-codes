@@ -1,0 +1,248 @@
+Experiment 4
+Title: Implement Naïve Bayes Classifier using sklearn Python Library
+
+------------------------------------------------------------
+AIM:
+To implement and understand the working of the Naïve Bayes classifier using the sklearn library in Python for categorical data classification.
+
+------------------------------------------------------------
+THEORY:
+
+1. INTRODUCTION:
+
+Naïve Bayes is a **supervised machine learning algorithm** used for **classification tasks**. 
+It is based on **Bayes’ Theorem** with a strong (naïve) assumption that all features are **independent** of each other given the class label.
+
+It is particularly useful for **text classification**, **spam detection**, and **categorical datasets** like weather prediction.
+
+------------------------------------------------------------
+2. BAYES’ THEOREM:
+
+Bayes’ Theorem provides a way to calculate the probability of a class (C) given a set of features (X).
+
+Mathematical Formula:
+        P(C|X) = [P(X|C) * P(C)] / P(X)
+
+Where:
+- P(C|X): Posterior probability → Probability of class C given features X.
+- P(X|C): Likelihood → Probability of observing features X given class C.
+- P(C): Prior probability → Probability of class C occurring before seeing data.
+- P(X): Evidence → Probability of features X occurring (acts as a normalizing factor).
+
+In Naïve Bayes, since we assume independence among features:
+        P(X|C) = P(x1|C) * P(x2|C) * ... * P(xn|C)
+
+This simplifies the computation drastically.
+
+------------------------------------------------------------
+3. TYPES OF NAÏVE BAYES CLASSIFIERS:
+
+1. **Gaussian Naïve Bayes:**
+   - Used when features are **continuous** and follow a **normal distribution**.
+   - Example: Iris dataset (numeric values).
+
+2. **Multinomial Naïve Bayes:**
+   - Used for **discrete counts**, like word frequency in text classification.
+   - Example: Spam detection, document classification.
+
+3. **Bernoulli Naïve Bayes:**
+   - Used for **binary features** (yes/no, true/false).
+   - Example: Email has a particular word or not.
+
+------------------------------------------------------------
+4. ADVANTAGES:
+
+- Simple and fast to implement.
+- Works well with small datasets.
+- Performs well for text and categorical data.
+- Handles irrelevant features gracefully.
+- Requires less training data.
+
+------------------------------------------------------------
+5. DISADVANTAGES:
+
+- Assumes features are completely independent — which is rarely true in real-world data.
+- If a categorical feature value wasn’t observed during training, it gives zero probability (handled using **Laplace Smoothing**).
+- Sensitive to how data is represented.
+
+------------------------------------------------------------
+6. WHY IT’S CALLED “NAÏVE”:
+
+The algorithm assumes **all features are independent**, meaning one feature’s value doesn’t affect another. 
+In real scenarios, this is not strictly true — hence the term “naïve.”
+
+------------------------------------------------------------
+7. WORKING STEPS OF NAÏVE BAYES:
+
+1. Calculate prior probabilities for each class label.
+2. Calculate likelihood probabilities of each feature value given the class.
+3. Multiply these probabilities together and normalize to get the posterior probability.
+4. The class with the highest posterior probability is the predicted class.
+
+------------------------------------------------------------
+8. APPLICATIONS:
+
+- Email Spam Detection
+- Sentiment Analysis
+- Weather Prediction
+- Medical Diagnosis
+- Document Categorization
+- Real-time Predictions (due to speed)
+
+------------------------------------------------------------
+CODE EXPLANATION (CONCEPTUAL ONLY):
+
+1. **Data Preparation:**
+   - A weather dataset is created manually with categorical variables like Outlook, Temperature, Humidity, Wind, and the target Play (Yes/No).
+   - This dataset helps determine whether to play based on weather conditions.
+
+2. **Encoding:**
+   - Since machine learning models require numerical input, all categorical columns (like ‘Sunny’, ‘Hot’, etc.) are converted into numeric form using LabelEncoder.
+
+3. **Splitting the Data:**
+   - The dataset is split into training (70%) and testing (30%) using `train_test_split()`. 
+   - This ensures we train on one portion and evaluate on unseen data.
+
+4. **Model Creation and Training:**
+   - A Gaussian Naïve Bayes model (`GaussianNB()`) from sklearn is initialized.
+   - The model is trained using `fit()` which calculates the probabilities for each feature-class combination.
+
+5. **Prediction:**
+   - The trained model predicts outcomes on the test data using `predict()`.
+   - Predicted values are compared to actual labels to evaluate performance.
+
+6. **Evaluation:**
+   - Accuracy is calculated using `accuracy_score()`.
+   - A `classification_report()` gives detailed metrics like Precision, Recall, and F1-score.
+
+7. **Example Prediction:**
+   - A new sample (e.g., Outlook=Sunny, Temperature=Cool, Humidity=High, Wind=Strong) is passed.
+   - After encoding the new data, the model predicts whether to play or not based on learned probabilities.
+
+------------------------------------------------------------
+KEY CONCEPTS:
+
+1. **Prior Probability:**
+   Probability of each class before observing any data.
+
+2. **Likelihood:**
+   Probability of the features given a class.
+
+3. **Posterior Probability:**
+   Probability of the class after observing data (computed using Bayes’ Theorem).
+
+4. **Independence Assumption:**
+   Each feature contributes independently to the probability of a class.
+
+5. **Laplace Smoothing:**
+   A technique to handle zero probability by adding a small constant to all counts.
+
+6. **Accuracy:**
+   Measures how many predictions were correct.
+
+------------------------------------------------------------
+ADVANCED CONCEPTS:
+
+1. **Zero Frequency Problem:**
+   - Occurs when a categorical value in the test set wasn’t observed in training.
+   - Solved by **Laplace smoothing** (adds +1 to each count).
+
+2. **Continuous Features:**
+   - In GaussianNB, likelihood is modeled using the **Normal Distribution** formula:
+     P(x|C) = (1 / √(2πσ²)) * exp(-(x - μ)² / (2σ²))
+
+3. **Feature Independence:**
+   - Even though the assumption may not hold true, the model still performs surprisingly well in many practical applications.
+
+------------------------------------------------------------
+CONCLUSION:
+
+- Naïve Bayes is a powerful probabilistic classifier that is easy to implement and interpret.
+- Despite its simplifying assumptions, it performs well in many real-world scenarios.
+- It’s especially effective for categorical and text-based datasets.
+- sklearn makes its implementation straightforward and efficient with just a few lines of code.
+
+------------------------------------------------------------
+VIVA QUESTIONS AND ANSWERS:
+
+1. **What is Naïve Bayes?**
+   A probabilistic classifier based on Bayes’ Theorem assuming feature independence.
+
+2. **Why is it called “Naïve”?**
+   Because it assumes all features are independent of each other given the class label.
+
+3. **What is the basic formula of Bayes’ Theorem?**
+   P(C|X) = [P(X|C) * P(C)] / P(X)
+
+4. **What are prior, likelihood, and posterior probabilities?**
+   - Prior: Probability of class before seeing data.
+   - Likelihood: Probability of features given class.
+   - Posterior: Probability of class given features.
+
+5. **What is the independence assumption in Naïve Bayes?**
+   Each feature contributes independently to the probability of the output class.
+
+6. **What is Gaussian Naïve Bayes used for?**
+   When the features are continuous and follow a normal distribution.
+
+7. **What is Multinomial Naïve Bayes used for?**
+   For text classification or features representing counts.
+
+8. **What is Bernoulli Naïve Bayes used for?**
+   For binary or Boolean input features (0/1, Yes/No).
+
+9. **What is Laplace Smoothing and why is it needed?**
+   It prevents zero probabilities by adding a small constant (usually +1) to all feature counts.
+
+10. **What is a zero-frequency problem?**
+    When a categorical feature in test data doesn’t appear in training, causing probability = 0.
+
+11. **How do you evaluate a Naïve Bayes model?**
+    Using metrics like accuracy, confusion matrix, precision, recall, and F1-score.
+
+12. **What is the role of the fit() method?**
+    It trains the model by computing prior and likelihood probabilities for all features and classes.
+
+13. **What does predict() do?**
+    It calculates the posterior probabilities for each class and assigns the one with the highest probability.
+
+14. **Can Naïve Bayes handle continuous data?**
+    Yes, GaussianNB can handle continuous numerical data assuming it follows a normal distribution.
+
+15. **Can it handle multi-class problems?**
+    Yes, Naïve Bayes naturally supports multiple class labels.
+
+16. **What are the advantages of Naïve Bayes?**
+    - Fast, simple, efficient.
+    - Works well with small datasets.
+    - Handles text/categorical data easily.
+
+17. **What are its disadvantages?**
+    - Assumes independence among features.
+    - Zero probability issue.
+    - Performance drops if the assumption fails.
+
+18. **What is the difference between discriminative and generative models?**
+    - Naïve Bayes is a **generative** model (models P(X|C) and P(C)).
+    - Logistic Regression is **discriminative** (models P(C|X) directly).
+
+19. **What is the difference between GaussianNB and MultinomialNB?**
+    - GaussianNB → continuous data (uses normal distribution).
+    - MultinomialNB → discrete counts (used for text classification).
+
+20. **What are real-life applications of Naïve Bayes?**
+    - Spam filtering
+    - Sentiment analysis
+    - Medical diagnosis
+    - Weather forecasting
+    - Text/document classification
+
+------------------------------------------------------------
+FINAL SUMMARY:
+
+Naïve Bayes is one of the simplest yet powerful classification algorithms based on probability and Bayes’ Theorem. 
+It performs extremely well for categorical data and text-related problems. 
+Despite its “naïve” assumption of feature independence, it provides good results and is widely used for baseline classification tasks.
+
+------------------------------------------------------------
+END OF EXPERIMENT 4

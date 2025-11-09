@@ -1,0 +1,166 @@
+====================================
+Prolog Overview:
+====================================
+
+- Prolog is a logic programming language often used in AI and computational linguistics.
+- It’s declarative, meaning the program logic is expressed in terms of relations (facts and rules), unlike procedural languages.
+- Prolog uses first-order logic as its foundation, and computation is initiated by querying these relations.
+- It’s best suited for tasks like rule-based queries, database searching, voice control, and template filling.
+
+====================================
+Rules and Facts in Prolog:
+====================================
+
+- Prolog programs are built using **clauses**, which can be either facts or rules.
+  - **Fact**: A basic assertion or statement (e.g., `cat(tom).`).
+  - **Rule**: Defines a relationship between facts (e.g., `animal(X) :- cat(X).`), meaning "X is an animal if X is a cat."
+  
+- **Conjunctions** (AND) are written as `/2` (e.g., `a(X), b(Y)`), and **disjunctions** (OR) are written as `; /2` (e.g., `a(X); b(Y)`).
+  - **Empty body clauses** are facts (e.g., `cat(tom).`).
+  - **Non-empty body clauses** are rules (e.g., `animal(X) :- cat(X).`).
+  
+- Sample queries:
+  - **Fact Query**: `?- cat(tom).` returns `Yes`.
+  - **Variable Query**: `?- cat(X).` returns `X = tom`.
+
+====================================
+Arithmetic in Prolog:
+====================================
+
+- Prolog includes the built-in predicate `is` for evaluating arithmetic expressions.
+  - Syntax: `X is <expression>`
+  - Example: `?- X is 2 + 2.` returns `X = 4`.
+  
+- Prolog supports arithmetic operators for comparison:
+  - `X > Y` (greater than)
+  - `X < Y` (less than)
+  - `X >= Y` (greater or equal)
+  - `X =< Y` (less or equal)
+
+- Parentheses can be used to clarify the precedence of operations:
+  - Example: `?- X is 3 * (4 + 2).` returns `X = 18`.
+  
+====================================
+1(A). Sample Program to Demonstrate Rules and Facts:
+====================================
+
+% Facts
+fruit(apple).
+fruit(mango).
+fruit(banana).
+
+% Rules
+is_fruit(X) :- fruit(X).
+
+% Example Queries:
+?- is_fruit(apple).
+% Output: true.
+
+?- fruit(X).
+% Output: X = apple ; X = mango ; X = banana.
+
+====================================
+1(B). Sample Program to Demonstrate Relationship in Prolog:
+====================================
+
+% Parent-child relationship facts
+parent(amit, raj).
+parent(amit, ria).
+parent(sunita, raj).
+parent(sunita, ria).
+
+% Rule: brother/sister relationship
+sibling(X, Y) :- parent(Z, X), parent(Z, Y), X \= Y.
+
+% Example Queries:
+?- sibling(raj, ria).
+% Output: true.
+
+?- sibling(ria, raj).
+% Output: true.
+
+?- sibling(raj, X).
+% Output: X = ria.
+
+====================================
+1(C). Another Simple Program to Demonstrate Relationship:
+====================================
+
+% Facts about teachers
+teaches(mr_singh, math).
+teaches(ms_sharma, science).
+teaches(mr_singh, physics).
+
+% Rule: A person is a teacher if they teach any subject
+teacher(X) :- teaches(X, _).
+
+% Example Queries:
+?- teacher(mr_singh).
+% Output: true.
+
+?- teaches(X, science).
+% Output: X = ms_sharma.
+
+====================================
+🔢 Arithmetic Operations in SWI-Prolog:
+====================================
+
+% Example 1: Simple addition
+?- Sum is 7 + 3.
+% Output: Sum = 10.
+
+% Example 2: Using parentheses
+?- Result is (5 + 2) * 3.
+% Output: Result = 21.
+
+% Example 3: Division
+?- Value is 20 / 5.
+% Output: Value = 4.0.
+
+% Example 4: Comparisons
+?- 7 > 5.
+% Output: true.
+
+?- 6 =< 10.
+% Output: true.
+
+====================================
+Explanation for 1(A). Sample Program:
+====================================
+
+- "fruit(apple)." means apple is a fruit.
+- "fruit(mango)." and "fruit(banana)." similarly define mango and banana as fruits.
+- The rule "is_fruit(X)" checks:
+    -> X is a fruit if it matches any fruit fact.
+- So, asking "is_fruit(apple)" gives true.
+- Asking "fruit(X)" lists all fruits one by one.
+
+====================================
+Explanation for 1(B). Sample Program:
+====================================
+
+- "parent(amit, raj)." means Amit is Raj's parent.
+- "parent(sunita, ria)." means Sunita is Ria's parent.
+- The rule "sibling(X, Y)" checks:
+    -> X and Y are siblings if they share a parent (Z) and are not the same person (X \= Y).
+- So, Raj and Ria are siblings because they share both Amit and Sunita as parents.
+
+====================================
+Explanation for 1(C). Another Simple Program:
+====================================
+
+- "teaches(mr_singh, math)." means Mr. Singh teaches Math.
+- "teaches(ms_sharma, science)." means Ms. Sharma teaches Science.
+- The rule "teacher(X)" checks:
+    -> A person X is a teacher if they teach any subject.
+- So, Mr. Singh and Ms. Sharma are considered teachers.
+
+====================================
+Explanation for 🔢 Arithmetic Operations in SWI-Prolog:
+====================================
+
+- "?- Sum is 7 + 3." adds 7 and 3, result = 10.
+- "?- Result is (5 + 2) * 3." first adds 5 + 2 = 7, then multiplies by 3 to get 21.
+- "?- Value is 20 / 5." divides 20 by 5, result = 4.0.
+- "?- 7 > 5." checks if 7 is greater than 5, result = true.
+- "?- 6 =< 10." checks if 6 is less than or equal to 10, result = true.
